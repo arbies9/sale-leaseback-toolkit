@@ -122,10 +122,10 @@ export default function CompliancePage() {
       <div className="card card-pad text-xs text-ink-600">
         <strong>Disclaimer.</strong> The encoded rules are a structured
         summary of statutory requirements last reviewed in 2025 and do not
-        substitute for current statute text or attorney advice. Several
-        additional states (NC, NV, IL, RI, MA, WA) have variants not yet
-        modeled here. Confirm all requirements with counsel in the deal
-        state before closing.
+        substitute for current statute text or attorney advice. All 50 U.S.
+        states are modeled; states without a dedicated equity-purchaser statute
+        show the federal MARS Rule baseline. Confirm all requirements with
+        licensed counsel in the deal state before closing.
       </div>
     </div>
   );

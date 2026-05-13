@@ -54,7 +54,11 @@ export function NumberField({
           id={id}
           type="text"
           inputMode="decimal"
-          className={"input " + (kind === "currency" ? "pl-7" : "")}
+          className={
+            "input" +
+            (kind === "currency" ? " !pl-7" : "") +
+            (kind === "percent" || suffix ? " !pr-7" : "")
+          }
           value={String(editValue)}
           min={min}
           max={max}
@@ -169,9 +173,13 @@ export function FieldGroup({
   children: ReactNode;
 }) {
   return (
-    <fieldset className="card card-pad space-y-4">
-      <legend className="text-sm font-semibold text-ink-800">{title}</legend>
-      {children}
-    </fieldset>
+    <div className="rounded-xl border border-accent/40 shadow-sm shadow-accent/10 overflow-hidden">
+      <div className="px-5 py-3 border-b border-accent/20 bg-accent/8">
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{title}</p>
+      </div>
+      <div className="bg-white p-5 space-y-4">
+        {children}
+      </div>
+    </div>
   );
 }

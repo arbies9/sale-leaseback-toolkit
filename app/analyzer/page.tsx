@@ -21,15 +21,9 @@ import { MetricCard } from "@/components/MetricCard";
 import { FairnessBadge } from "@/components/FairnessBadge";
 import { useDeal } from "@/lib/dealStore";
 import { analyzeDeal, fmt } from "@/lib/calculations";
+import { STATE_RULES } from "@/lib/states";
 
-const STATE_OPTIONS = [
-  { value: "CA", label: "California" },
-  { value: "MN", label: "Minnesota" },
-  { value: "MD", label: "Maryland" },
-  { value: "NY", label: "New York" },
-  { value: "GA", label: "Georgia" },
-  { value: "OTHER", label: "Other / Unspecified" },
-];
+const STATE_OPTIONS = STATE_RULES.map((s) => ({ value: s.state, label: s.name }));
 
 export default function AnalyzerPage() {
   const { deal, meta, update, updateMeta, reset, hydrated } = useDeal();
@@ -55,7 +49,7 @@ export default function AnalyzerPage() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-12 gap-6">
+      <div className="grid lg:grid-cols-12 gap-6" color="blue">
         {/* INPUTS */}
         <div className="lg:col-span-5 space-y-4">
           <FieldGroup title="Property & deal terms">
